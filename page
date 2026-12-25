@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>For Somya</title><style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;overflow:hidden;background:#bc9172;touch-action:none;--room:url(@home@);--empty:url(@clean@);--branch:url(@flowers@)}
+#world,#glass,#view,#light,.layer{position:fixed;inset:0;overflow:hidden}
+#world{pointer-events:none;scale:1.036;
+}
+.open #world *{animation-play-state:paused}
+.scene:before,.scene:after{content:"";position:absolute;left:0;width:100%;height:320px;background:var(--room);transform:scaleY(-1)}
+.scene:before{bottom:100%;background-position:top;height:3px;transform:scaleY(95);transform-origin:center bottom}
+.scene:after{top:100%;background-position:bottom;height:36px;transform:scaleY(12);transform-origin:center top}
+#world{transition:filter .55s,transform .7s}
+.open #world{filter:blur(12px) brightness(.83);transform:scale(1.06)}
+.layer{background:linear-gradient(#ad8565,#d8af90 50%,#b48463)}
+.scene{position:absolute;width:1672px;height:941px;transform-origin:0 0;background:var(--room)}
+.piece{position:absolute;inset:0;background:var(--room);animation:air 4s ease-in-out infinite alternate;will-change:transform}
+.empty{position:absolute;inset:0;background:var(--empty);opacity:0;transition:opacity .26s}
+@keyframes air{from{transform:rotate(-.82deg)}to{transform:rotate(1deg)}}
+#light{inset:-25%;background:linear-gradient(149deg,transparent 39%,#ffebbd38 45%,transparent 52%,#632d141c 54%,transparent 57%,#ffe6bd33 62%,transparent 69%);animation:sun 11s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translate(8%,-3%) rotate(-4deg);opacity:.52}}
+.twig{position:absolute;background:var(--branch) center/contain no-repeat;width:29vw;aspect-ratio:1.5;bottom:-9vw;left:-8vw;filter:blur(2.5px);transform-origin:0 100%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(5deg) translateY(-2%)}}
+.shadow{inset:-9vw -4vw auto auto;transform-origin:100% 0;filter:brightness(0) blur(10px);opacity:.14;width:42vw;rotate:180deg}
+.bud{position:absolute;inset:0;background:inherit;animation:bloom 10s ease-in-out infinite alternate}
+@keyframes bloom{0%{transform:scale(.32)}62%,100%{transform:scale(1.18)}}
+#view{display:none;width:100%;height:100%;pointer-events:none;filter:drop-shadow(-7px 18px 14px #47200f45)}
+#glass{outline:none}
+@media(max-aspect-ratio: 6/5){.twig:not(.shadow){width:48vw;bottom:-8vw;left:-16vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button{border:1px solid #ffffff66;cursor:pointer;background:#44201250;backdrop-filter:blur(12px);border-radius:50%;color:white;width:40px;height:40px;display:grid;place-items:center;padding:0}button[aria-pressed=true]{background:#fff2dd;color:#653712}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}nav{position:fixed;right:18px;top:max(16px,env(safe-area-inset-top));display:flex;gap:9px}#close,[hidden]{display:none}.open #close{display:grid}#stage{position:fixed;inset:0;outline:none}#hint{position:fixed;bottom:5%;width:100%;text-align:center;color:white;font:14px system-ui;text-shadow:0 1px 5px #402010;pointer-events:none;transition:opacity .5s;opacity:0}
+</style></head><body>
+<div id="world"><div class="layer" id="bottom"><div class="scene"></div></div><div class="layer" id="top"><div class="scene"></div></div><div id="light"></div><div class="twig shadow"></div><div class="twig" id="sprig"></div></div>
+<canvas id="view"></canvas><main id="glass" tabindex="0" aria-label="Press 1 through 7 to examine a gift. Drag to turn, pinch or scroll to zoom. Escape to return."></main>
+<nav><button id="sound" aria-label="Sound" title="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="tilt" title="Phone motion" aria-label="Phone motion" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(20 12 12)"/><path d="M2 10Q2 5 6 3M22 14q0 5-4 7"/></svg></button><button id="close" title="Return gift" aria-label="Return gift"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></nav><div id="hint" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sin=Math.sin;
+let mx=0,my=0,W=innerWidth,gifts=[];
+SCRIPT
+</script></body></html>
